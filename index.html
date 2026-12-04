@@ -48,6 +48,37 @@ footer{background:var(--k);color:#ccc;margin-top:48px;padding:32px 0;font-size:1
 .pend{display:inline-block;background:#ffe9a8;color:#5a4300;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
 .sticky{position:sticky;top:120px}
 @media(max-width:800px){.hero .w,.pg,.two{grid-template-columns:1fr}.price{font-size:36px}.sticky{position:static}}
+#mb{display:none}
+img,svg{max-width:100%}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){
+body{overflow-x:clip}
+.top{display:none}
+.hd{gap:8px;padding:8px 12px}.logo{order:1;flex:1;font-size:18px}
+#mb{display:inline-flex;order:2;align-items:center;gap:6px;background:none;border:2px solid #fff;color:#fff;font-weight:800;padding:8px 10px;border-radius:8px;font-size:14px;cursor:pointer;min-height:40px}
+.cartb{order:3;padding:8px 10px;font-size:14px;min-height:40px}
+.sb{order:4;flex:1 1 100%;min-width:0}.sb input{padding:10px 12px;min-width:0}
+nav{display:none}nav.open{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px 12px;overflow:visible}
+nav a{min-height:44px;display:flex;align-items:center;justify-content:center;background:#1e1e1e;font-size:14px;white-space:normal;text-align:center}
+main.w{padding:0 12px}.hero{margin:0 -12px!important}
+.grid,.grid[style]{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+h2{font-size:20px;margin:24px 0 12px}
+.card{padding:12px}.pc{padding:8px}
+.pc .pic{min-height:0!important;aspect-ratio:1/1;padding:6px;margin-bottom:8px}
+.pc .pic img{max-height:100%!important;width:100%;height:100%;object-fit:contain}
+.pc .pic span{font-size:44px!important}
+.pc h3{font-size:13px;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .p{font-size:18px}.pc .tag{font-size:10px;padding:3px 7px}.pc .old{font-size:13px}
+.pc .btn{flex:1 1 100%;text-align:center;font-size:11px;padding:9px 4px;min-height:38px;letter-spacing:0}
+.hero .w{padding-top:22px;padding-bottom:22px}.price{font-size:32px}
+.pg .btn{flex:1 1 100%;text-align:center}
+.ci{flex-wrap:wrap}.ci .pic{width:64px}
+.r{grid-template-columns:1fr}
+table{display:block;overflow-x:auto}
+.ben{grid-template-columns:1fr 1fr}
+footer .g{grid-template-columns:1fr 1fr}
+#wa{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -85,8 +116,7 @@ var V={
 home:function(){var d=P[0];return '<section class="hero" style="margin:0 -16px"><div class="w"><div><span class="tag">OFERTA EM DESTAQUE</span><h1>'+E(d.nome)+' por apenas <span style="color:var(--y)">'+R(d.preco)+'</span></h1><p style="color:#ccc;max-width:480px">Ferramenta para furos em casa, reformas e pequenos reparos. Escolha, pague com PIX ou cartão e acompanhe seu pedido.</p>'+(d.antigo>d.preco?'<div class="old">De '+R(d.antigo)+'</div>':'')+'<div class="price">'+R(d.preco)+'</div><p style="margin:18px 0"><a class="btn" href="#produto-'+d.id+'">Comprar agora</a></p></div><div class="pic">'+DRILL+'</div></div></section>'
 +'<h2>Produtos em destaque</h2><div class="grid">'+P.filter(function(p){return p.destaque}).map(card).join("")+'</div>'
 +'<h2>Categorias</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">'+CATS.map(function(c){return '<a class="card cat" href="#cat-'+c[1]+'"><span>'+c[0]+'</span>'+c[1]+'</a>'}).join("")+'</div>'
-+'<h2>Por que comprar na Casa das Ferramentas</h2><div class="ben"><div class="card"><b>Compra simples</b>Do produto ao pagamento em poucos passos.</div><div class="card"><b>PIX e cartão</b>Pagamento via gateway, com confirmação real.</div><div class="card"><b>Frete por CEP</b>Informe o CEP e veja o valor antes de pagar.</div><div class="card"><b>Trocas e devoluções</b>Regras claras, conforme o Código de Defesa do Consumidor.</div></div>'
-''},
++'<h2>Por que comprar na Casa das Ferramentas</h2><div class="ben"><div class="card"><b>Compra simples</b>Do produto ao pagamento em poucos passos.</div><div class="card"><b>PIX e cartão</b>Pagamento via gateway, com confirmação real.</div><div class="card"><b>Frete por CEP</b>Informe o CEP e veja o valor antes de pagar.</div><div class="card"><b>Trocas e devoluções</b>Regras claras, conforme o Código de Defesa do Consumidor.</div></div>'},
 lista:function(t,f){var l=P.filter(f);return '<h2>'+t+'</h2>'+(l.length?'<div class="grid">'+l.map(card).join("")+'</div>':'<div class="card">Nenhum produto encontrado ainda. Novos itens são cadastrados pelo painel.</div>')},
 produto:function(id){var p=P.find(function(x){return x.id==id})||P[0];return '<div class="pg"><div><div class="pic" id="big">'+DRILL+'</div><div class="thumbs"><div class="pic">'+DRILL+'</div></div><div class="note">Imagem ilustrativa. Substitua pelas fotos reais do produto antes de publicar.</div></div><div><span class="tag">OFERTA</span><h1 style="font-size:32px">'+E(p.nome)+'</h1>'+(p.antigo>p.preco?'<div class="old">De '+R(p.antigo)+'</div>':'')+'<div class="price pricel" style="color:var(--fg)">'+R(p.preco)+'</div><p style="color:var(--mut)">à vista no PIX ou no cartão de crédito</p><p>'+E(p.desc)+'</p><label>Quantidade</label><div class="q"><button onclick="QTY=Math.max(1,QTY-1);$(\'#qv\').textContent=QTY">−</button><span id="qv">'+QTY+'</span><button onclick="QTY++;$(\'#qv\').textContent=QTY">+</button></div><p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn o" onclick="add('+p.id+',QTY);location.hash=\'carrinho\'">Adicionar ao carrinho</button><button class="btn" onclick="CART=[];add('+p.id+',QTY);location.hash=\'checkout\'">Comprar agora</button></p></div></div>'
 +'<h2>Características</h2><div class="card"><table>'+p.specs.map(function(s){return '<tr><td>'+E(s[0])+'</td><td>'+(s[1]=="A confirmar"||s[1]=="A confirmar com o fornecedor"?'<span class="pend">'+E(s[1])+'</span>':E(s[1]))+'</td></tr>'}).join("")+'</table><div class="note">Campos marcados serão preenchidos com as especificações reais do fabricante. Não publicamos dados não confirmados.</div></div>'
@@ -149,6 +179,7 @@ function slug(n){return n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f
 function nx(el){var l=el.dataset.l.split(','),i=+el.dataset.i+1;if(i<l.length){el.dataset.i=i;el.src=l[i]}else{var p=P.find(function(x){return x.id==el.dataset.p});el.outerHTML=ico0(p,+el.dataset.z)}}
 ico=function(p,z){var s=p.img||'imagens/'+slug(p.nome),l=p.img?[p.img]:['jpg','png','svg'].map(function(e){return s+'.'+e});return `<img src='${l[0]}' data-l='${l.join(',')}' data-i='0' data-p='${p.id}' data-z='${z}' alt='${E(p.nome)}' loading='lazy' onerror='nx(this)'>`};
 var ist=document.createElement('style');ist.textContent='.pic img{max-width:100%;max-height:200px;object-fit:contain;border-radius:8px}#big img{max-height:380px}.ci .pic img{max-height:64px}';document.head.appendChild(ist);
+(function(){var b=document.createElement('button'),n=document.querySelector('nav');b.id='mb';b.type='button';b.setAttribute('aria-label','Abrir menu');b.innerHTML='☰ <span>Menu</span>';b.onclick=function(){b.setAttribute('aria-expanded',n.classList.toggle('open'))};document.querySelector('.hd').insertBefore(b,document.querySelector('.cartb'));window.addEventListener('hashchange',function(){n.classList.remove('open')})})();
 window.addEventListener("hashchange",route);foot();route();
 </script>
 </body>
